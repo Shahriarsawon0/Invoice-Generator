@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Invoice Generator</h1>
+        
+        <form id="invoiceForm">
+            <!-- Company Details Section -->
+            <div class="section">
+                <h2>Company Details</h2>
+                <div class="form-group">
+                    <label for="companyName">Company Name:</label>
+                    <input type="text" id="companyName" required>
+                </div>
+                <div class="form-group">
+                    <label for="companyAddress">Company Address:</label>
+                    <textarea id="companyAddress" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="companyPhone">Phone:</label>
+                    <input type="tel" id="companyPhone" pattern="[\+0-9]*" inputmode="numeric" oninput="this.value = this.value.replace(/[^0-9+]/g, '').replace(/(^\+)|\+/g, '$1')" required>
+                </div>
+                <div class="form-group">
+                    <label for="companyEmail">Email:</label>
+                    <input type="email" id="companyEmail" required>
+                </div>
+            </div>
+
+            <!-- Client Details Section -->
+            <div class="section">
+                <h2>Client Details</h2>
+                <div class="form-group">
+                    <label for="clientName">Client Name:</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientAddress">Client Address:</label>
+                    <textarea id="clientAddress" required></textarea>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="section">
+                <h2>Products</h2>
+                <div id="productsContainer">
+                    <div class="product-entry">
+                        <div class="form-group">
+                            <label>Product Name:</label>
+                            <input type="text" class="product-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity:</label>
+                            <input type="number" class="product-quantity" required min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Price:</label>
+                            <input type="number" class="product-price" required min="0" step="0.01">
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="addProduct">Add Another Product</button>
+            </div>
+
+            <!-- Invoice Settings Section -->
+            <div class="section">
+                <h2>Invoice Settings</h2>
+                <div class="form-group">
+                    <label for="customInvoiceId">Invoice ID:</label>
+                    <input type="text" id="customInvoiceId" placeholder="Leave empty for auto-generated ID">
+                </div>
+                <div class="form-group">
+                    <label for="currencySelect">Currency:</label>
+                    <select id="currencySelect" required>
+                        <option value="$">USD ($)</option>
+                        <option value="৳">BDT (৳)</option>
+                        <option value="€">EUR (€)</option>
+                        <option value="£">GBP (£)</option>
+                        <option value="¥">JPY (¥)</option>
+                        <option value="₹">INR (₹)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="includeTax">Include Tax:</label>
+                    <input type="checkbox" id="includeTax" checked>
+                </div>
+                <div class="form-group" id="taxRateGroup">
+                    <label for="taxRate">Tax Rate (%):</label>
+                    <input type="number" id="taxRate" value="15" min="0" max="100" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="paymentStatus">Payment Status:</label>
+                    <select id="paymentStatus" required>
+                        <option value="PAID">PAID</option>
+                        <option value="DUE">DUE</option>
+                        <option value="COD">Cash On Delivery</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" id="generateInvoice">Generate Invoice</button>
+        </form>
+
+        <!-- Invoice Preview (Hidden initially) -->
+        <div id="invoicePreview" class="invoice-preview" style="display: none;">
+            <div class="invoice-content">
+                <div class="invoice-header">
+                    <h2>INVOICE</h2>
+                    <p class="invoice-number">Invoice #: <span id="invoiceNumber"></span></p>
+                    <p class="invoice-date">Date: <span id="invoiceDate"></span></p>
+                    <p class="payment-status">Payment Status: <span id="previewPaymentStatus"></span></p>
+                </div>
+                
+                <div class="address-boxes">
+                    <div class="company-details address-box">
+                        <h3>From:</h3>
+                        <p id="previewCompanyName"></p>
+                        <p id="previewCompanyAddress"></p>
+                        <p id="previewCompanyPhone"></p>
+                        <p id="previewCompanyEmail"></p>
+                    </div>
+
+                    <div class="client-details address-box">
+                        <h3>To:</h3>
+                        <p id="previewClientName"></p>
+                        <p id="previewClientAddress"></p>
+                    </div>
+                </div>
+
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewProductsList">
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Subtotal:</td>
+                            <td id="previewSubtotal"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">Tax (15%):</td>
+                            <td id="previewTax"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">Total:</td>
+                            <td id="previewTotal"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <button id="downloadPdf">Download PDF</button>
+            <button id="editInvoice">Edit Invoice</button>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>Designed & Developed by <span class="author-name">Sawon</span></p>
+        <p class="copyright">© 2025 All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

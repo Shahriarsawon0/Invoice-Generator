@@ -1,0 +1,245 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border: 2px solid #333;
+}
+
+h2 {
+    color: #444;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #666;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    border: 2px solid #333;
+    border-radius: 4px;
+    font-size: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+select {
+    background-color: white;
+    cursor: pointer;
+}
+
+textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#addProduct {
+    background-color: #2196F3;
+    margin-top: 10px;
+}
+
+#addProduct:hover {
+    background-color: #1976D2;
+}
+
+.product-entry {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Invoice Preview Styles */
+.invoice-preview {
+    margin-top: 30px;
+    padding: 40px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.invoice-content {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 25.4mm; /* 1 inch margin */
+    margin: 0 auto;
+    background: white;
+    box-sizing: border-box;
+}
+
+.invoice-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.invoice-number, .invoice-date, .payment-status {
+    color: #666;
+    margin: 5px 0;
+}
+
+.payment-status span {
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+#previewPaymentStatus.PAID {
+    color: #4CAF50;
+    background-color: #e8f5e9;
+}
+
+#previewPaymentStatus.DUE {
+    color: #f44336;
+    background-color: #ffebee;
+}
+
+#previewPaymentStatus.COD {
+    color: #ff9800;
+    background-color: #fff3e0;
+}
+
+.address-boxes {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.address-box {
+    flex: 1;
+    padding: 20px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+#includeTax {
+    width: auto;
+    margin-left: 10px;
+}
+
+#taxRate {
+    width: 100px;
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    border: 2px solid #333;
+}
+
+.products-table th, .products-table td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #333;
+}
+
+.products-table th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
+
+.products-table tfoot td {
+    font-weight: bold;
+}
+
+#downloadPdf, #editInvoice {
+    margin: 10px;
+}
+
+#editInvoice {
+    background-color: #ff9800;
+}
+
+#editInvoice:hover {
+    background-color: #f57c00;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    border-top: 1px solid #ddd;
+    color: #666;
+}
+
+.author-name {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.copyright {
+    font-size: 0.9em;
+    margin-top: 5px;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .invoice-preview, .invoice-preview * {
+        visibility: visible;
+    }
+    .invoice-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+    #downloadPdf, #editInvoice {
+        display: none;
+    }
+}
